@@ -1,0 +1,449 @@
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Registro · App</title>
+  <!-- Fuente limpia y moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome (íconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f7fe 0%, #e9edf8 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* Tarjeta principal – efecto glassmorphism suave */
+    .card {
+      max-width: 400px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 48px;
+      box-shadow: 
+        0 30px 60px -20px rgba(0, 20, 50, 0.25),
+        0 8px 24px -6px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      padding: 2rem 1.5rem 2.2rem;
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    /* ----- APP BAR (estilo iOS / moderno) ----- */
+    .appbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .appbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .appbar-back {
+      color: #2c3e8f;
+      font-size: 1.1rem;
+      background: rgba(44, 62, 143, 0.08);
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      cursor: default;
+      border: none;
+    }
+
+    .appbar-back i {
+      font-size: 1.2rem;
+    }
+
+    .appbar-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #1a2a6c, #2d4a9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .appbar-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .appbar-icon {
+      color: #2c3e8f;
+      background: rgba(44, 62, 143, 0.06);
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    /* ----- TEXTO DE BIENVENIDA (extra) ----- */
+    .welcome-text {
+      margin-bottom: 2rem;
+    }
+
+    .welcome-text h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1b3a;
+      line-height: 1.2;
+    }
+
+    .welcome-text p {
+      color: #5e6f8d;
+      font-weight: 400;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* ----- CAMPOS DE FORMULARIO ----- */
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e2f50;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .form-label i {
+      color: #3e5b9e;
+      font-size: 0.95rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 24px;
+      border: 1.5px solid rgba(44, 62, 143, 0.12);
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #3e5b9e;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px -8px rgba(44, 62, 143, 0.15);
+      transform: scale(1.01);
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0b1b3a;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.2px;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #97a9c7;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    .input-icon-right {
+      padding-right: 1.2rem;
+      color: #8a9bb8;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    /* ----- BOTÓN PRINCIPAL ----- */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #1f3a7a, #2f4f9e);
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px -10px rgba(30, 50, 120, 0.35);
+      transition: all 0.25s ease;
+      margin-top: 0.8rem;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary i {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #172f63, #264288);
+      transform: scale(1.02);
+      box-shadow: 0 18px 34px -12px rgba(20, 40, 100, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:hover i {
+      transform: translateX(4px);
+    }
+
+    /* ----- PIE DE REGISTRO (extra) ----- */
+    .footer-links {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #4d6385;
+    }
+
+    .footer-links span {
+      font-weight: 400;
+    }
+
+    .footer-links a {
+      color: #1f3a7a;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(31, 58, 122, 0.2);
+      transition: border-color 0.2s;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: #1f3a7a;
+    }
+
+    /* pequeña decoración de "Login" alternativo */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(44, 62, 143, 0.1), transparent);
+    }
+
+    .divider-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #7a8baa;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
+
+    .social-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f3a7a;
+      font-size: 1.2rem;
+      transition: all 0.2s;
+      cursor: default;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .social-circle:hover {
+      background: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px -8px rgba(0,0,0,0.1);
+    }
+
+    /* ajustes móviles */
+    @media (max-width: 450px) {
+      .card {
+        padding: 1.6rem 1.2rem;
+        border-radius: 32px;
+      }
+      .appbar-title {
+        font-size: 1.2rem;
+      }
+      .welcome-text h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* eliminar flechas en input number (por si acaso) */
+    input[type="text"], input[type="email"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* pequeño estado de foco adicional */
+    input:focus {
+      caret-color: #2f4f9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- APP BAR -->
+    <div class="appbar">
+      <div class="appbar-left">
+        <div class="appbar-back" aria-label="Volver">
+          <i class="fas fa-chevron-left"></i>
+        </div>
+        <span class="appbar-title">Registro</span>
+      </div>
+      <div class="appbar-actions">
+        <div class="appbar-icon" aria-label="Ayuda">
+          <i class="fas fa-question-circle"></i>
+        </div>
+        <div class="appbar-icon" aria-label="Más opciones">
+          <i class="fas fa-ellipsis-v"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXTO DE BIENVENIDA (detalle UX) -->
+    <div class="welcome-text">
+      <h2>Crear cuenta</h2>
+      <p>Completa tus datos para empezar</p>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form onsubmit="event.preventDefault(); alert('✅ Registro simulado correctamente');">
+      <!-- Campo Nombre -->
+      <div class="form-group">
+        <label class="form-label" for="nombre">
+          <i class="fas fa-user-circle"></i> Nombre completo
+        </label>
+        <div class="input-wrapper">
+          <input type="text" id="nombre" placeholder="Tu nombre" value="Ana Martínez" autocomplete="name">
+          <span class="input-icon-right"><i class="fas fa-pen"></i></span>
+        </div>
+      </div>
+
+      <!-- Campo Email -->
+      <div class="form-group">
+        <label class="form-label" for="email">
+          <i class="fas fa-envelope"></i> Correo electrónico
+        </label>
+        <div class="input-wrapper">
+          <input type="email" id="email" placeholder="ejemplo@correo.com" value="ana.m@email.com" autocomplete="email">
+          <span class="input-icon-right"><i class="fas fa-check-circle" style="color: #2a7a5e;"></i></span>
+        </div>
+        <!-- pequeño indicador de validez (solo diseño) -->
+        <div style="display: flex; justify-content: flex-end; margin-top: 5px; font-size: 0.7rem; color: #2a7a5e; gap: 4px;">
+          <i class="fas fa-shield-alt"></i> <span>válido</span>
+        </div>
+      </div>
+
+      <!-- Campo Contraseña (extra, solo para diseño) -->
+      <div class="form-group" style="margin-bottom: 0.8rem;">
+        <label class="form-label" for="password">
+          <i class="fas fa-lock"></i> Contraseña
+        </label>
+        <div class="input-wrapper">
+          <input type="password" id="password" placeholder="••••••••" value="12345678">
+          <span class="input-icon-right"><i class="fas fa-eye-slash"></i></span>
+        </div>
+        <div style="display: flex; justify-content: flex-start; margin-top: 6px; font-size: 0.65rem; color: #6b7f9f; gap: 12px;">
+          <span><i class="fas fa-circle" style="font-size: 0.3rem; color: #2a7a5e;"></i> 8+ caracteres</span>
+          <span><i class="fas fa-circle" style="font-size: 0.3rem; color: #2a7a5e;"></i> segura</span>
+        </div>
+      </div>
+
+      <!-- BOTÓN REGISTRARSE -->
+      <button type="submit" class="btn-primary">
+        <span>Registrarse</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <!-- DIVISOR + ACCESO RÁPIDO (detalle UI) -->
+    <div class="divider">
+      <span class="divider-line"></span>
+      <span class="divider-text">o continúa con</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- REDES SOCIALES (solo estética) -->
+    <div class="social-row">
+      <div class="social-circle"><i class="fab fa-google"></i></div>
+      <div class="social-circle"><i class="fab fa-apple"></i></div>
+      <div class="social-circle"><i class="fab fa-github"></i></div>
+    </div>
+
+    <!-- PIE: ya tengo cuenta -->
+    <div class="footer-links">
+      <span>¿Ya tienes cuenta?</span>
+      <a href="#" onclick="event.preventDefault(); alert('🔐 Redirigiendo a Login…');">Iniciar sesión</a>
+    </div>
+  </div>
+</body>
+</html>
+``
